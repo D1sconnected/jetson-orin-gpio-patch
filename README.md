@@ -10,6 +10,14 @@ sudo cp pin7_as_gpio.dtbo /boot
 sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 
+Pin 11 on the 40-pin header is `uart1_rts_pr4` (`TEGRA_MAIN_GPIO(R, 4)`), and this repository now includes a matching overlay named `pin11_as_gpio.dts`. Compile and install it the same way:
+```bash
+dtc -O dtb -o pin11_as_gpio.dtbo pin11_as_gpio.dts
+sudo cp pin11_as_gpio.dtbo /boot
+sudo /opt/nvidia/jetson-io/jetson-io.py
+```
+Choose the overlay named `Pin 11 gpio bidirectional`, save, and reboot.
+
 ## Test examples
 You will need to reboot for the changes to take effect. There are sample programs taken from the Jetson.GPIO library in the examples directory, which use Pin 7 as an output and Pin 15 as in input.
 
