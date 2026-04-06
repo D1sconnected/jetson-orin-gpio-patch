@@ -31,6 +31,15 @@ sudo /opt/nvidia/jetson-io/jetson-io.py
 
 Choose the overlay named `Available pins gpio bidirectional`, save, and reboot.
 
+For a single known-working candidate, Pin 35 maps to `soc_gpio44_pi2` (`TEGRA_MAIN_GPIO(I, 2)`). A dedicated overlay is available in `pin35_as_gpio.dts`:
+```bash
+dtc -O dtb -o pin35_as_gpio.dtbo pin35_as_gpio.dts
+sudo cp pin35_as_gpio.dtbo /boot
+sudo /opt/nvidia/jetson-io/jetson-io.py
+```
+
+Choose the overlay named `Pin 35 gpio bidirectional`, save, and reboot.
+
 ## Test examples
 You will need to reboot for the changes to take effect. There are sample programs taken from the Jetson.GPIO library in the examples directory, which use Pin 7 as an output and Pin 15 as in input.
 
