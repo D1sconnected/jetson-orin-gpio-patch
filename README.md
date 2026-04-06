@@ -18,6 +18,19 @@ sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 Choose the overlay named `Pin 11 gpio bidirectional`, save, and reboot.
 
+If Pin 11 still behaves badly on your setup, there is also a broader overlay named `available_pins_as_gpio.dts` that enables these header pins as bidirectional GPIO candidates:
+`12, 13, 16, 18, 19, 21, 22, 23, 24, 26, 35, 36, 37, 38, 40`
+
+Pin 25 is not included because it is GND on the 40-pin header, not a signal pin.
+
+```bash
+dtc -O dtb -o available_pins_as_gpio.dtbo available_pins_as_gpio.dts
+sudo cp available_pins_as_gpio.dtbo /boot
+sudo /opt/nvidia/jetson-io/jetson-io.py
+```
+
+Choose the overlay named `Available pins gpio bidirectional`, save, and reboot.
+
 ## Test examples
 You will need to reboot for the changes to take effect. There are sample programs taken from the Jetson.GPIO library in the examples directory, which use Pin 7 as an output and Pin 15 as in input.
 
